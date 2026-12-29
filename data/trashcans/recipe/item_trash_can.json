@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "CMC",
+    "CCC"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "C": "minecraft:cobblestone",
+    "M": "minecraft:chest"
+  },
+  "result": {
+    "id": "trashcans:item_trash_can",
+    "count": 1
+  }
+}

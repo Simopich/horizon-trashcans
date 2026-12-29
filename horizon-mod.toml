@@ -1,0 +1,13 @@
+id = "trashcans"
+name = "Trash Cans"
+version = "0.1.0"
+description = "Original clean-room Item, Liquid, and Energy Trash Cans for Horizon Skyblock with ITEMS, FLUIDS, and ENERGY capabilities."
+authors = ["Simopich"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "7b637eb97b0c5a9f2f9458df11b2deb17fbdf3ec5161be31f0539e534390d6f24c41ae69a95d7e2c1fe487d7bde6d8029cbd3b73943502297971423147e6d1fe"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

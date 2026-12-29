@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "trashcans:block/liquid_trash_can"
+    }
+  }
+}

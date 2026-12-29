@@ -1,0 +1,15 @@
+[package]
+name = "trashcans"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Original clean-room sandboxed WebAssembly Rust/Horizon Trash Cans mod: void items, liquids, and FE energy."
+
+[package.metadata.horizon]
+sdk = "32847fd831fbc510add5a2596e3350a8df2d0790"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

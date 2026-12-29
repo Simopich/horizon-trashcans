@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "trashcans:block/liquid_trash_can_top",
+    "bottom": "trashcans:block/liquid_trash_can_bottom",
+    "side": "trashcans:block/liquid_trash_can_side"
+  }
+}

@@ -1,6 +1,6 @@
 [package]
 name = "trashcans"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "Original clean-room sandboxed WebAssembly Rust/Horizon Trash Cans mod: void items, liquids, and FE energy."

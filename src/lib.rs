@@ -33,6 +33,12 @@ fn get_nbt_int(nbt: &mod_api::Compound, key: &str) -> u32 {
     }
 }
 
+fn write_open_waila_line(nbt: &mut mod_api::Compound, line: String) {
+    let mut ow = mod_api::Compound::new();
+    ow.insert("lines".into(), Tag::List(vec![Tag::String(line.as_str().into())]));
+    nbt.insert("open_waila".into(), Tag::Compound(ow));
+}
+
 fn item_key(host: &dyn Host, id: &str) -> Option<ItemKey> {
     let ident = Identifier::parse(id).ok()?;
     host.item_key(&ident)
@@ -97,6 +103,9 @@ impl BlockEntityPart for ItemTrashCanPart {
                 .entity
                 .nbt
                 .insert(NBT_VOIDED_ITEMS.into(), Tag::Int(voided as i32));
+            write_open_waila_line(&mut event.entity.nbt, format!("Voided items: {voided}"));
+        } else if !event.entity.nbt.contains_key(&"open_waila".into()) {
+            write_open_waila_line(&mut event.entity.nbt, format!("Voided items: {voided}"));
         }
         let (lo, hi) = split_u32(voided);
         event.entity.data[DATA_VOIDED_LO] = lo;
@@ -261,6 +270,10 @@ impl BlockEntityPart for EnergyTrashCanPart {
                 .nbt
                 .insert(NBT_VOIDED_ENERGY.into(), Tag::Int(voided as i32));
             event.entity.nbt.insert(NBT_ENERGY.into(), Tag::Int(0));
+            write_open_waila_line(&mut event.entity.nbt, format!("Voided energy: {voided} FE"));
+        } else if !event.entity.nbt.contains_key(&"open_waila".into()) {
+            let voided = get_nbt_int(&event.entity.nbt, NBT_VOIDED_ENERGY);
+            write_open_waila_line(&mut event.entity.nbt, format!("Voided energy: {voided} FE"));
         }
     }
 
